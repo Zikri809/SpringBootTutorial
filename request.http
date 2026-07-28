@@ -1,0 +1,26 @@
+### GET from software engineer controller
+GET http://localhost:8080/api/v1/software-engineers
+
+### POST to software engineer controller
+POST http://localhost:8080/api/v1/software-engineers
+Content-Type: application/json
+
+{
+  "name": "Abu",
+  "techStack": "java, spring, react, sql"
+}
+
+### GET from software engineer controller by id
+GET http://localhost:8080/api/v1/software-engineers/1
+
+### DELETE software engineer by id
+DELETE http://localhost:8080/api/v1/software-engineers/1
+
+### PUT to update
+PUT http://localhost:8080/api/v1/software-engineers/1
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "techStack": "Java, Spring Boot, PostgreSQL"
+}
