@@ -9,9 +9,11 @@ import java.util.List;
 public class SoftwareEngineerService {
 
     private SoftwareEngineerRepository softwareEngineerRepository;
+    private final AiService aiService;
 
-    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository) {
+    public SoftwareEngineerService(SoftwareEngineerRepository softwareEngineerRepository, AiService aiService) {
      this.softwareEngineerRepository = softwareEngineerRepository;
+     this.aiService=aiService;
     }
 
     public List<SoftwareEngineer> getSoftwareEngineers() {
@@ -20,6 +22,12 @@ public class SoftwareEngineerService {
 
 
     public void insertSoftwareEngineeer(SoftwareEngineer softwareEngineer) {
+        String prompt = """
+                Based on  the programming tech stack %s that %s has given provide the full learning path for this person
+                """
+                .formatted(softwareEngineer.getTechStack(), softwareEngineer.getName());
+        String chatResponse = aiService.chat(prompt);
+        softwareEngineer.setLearningPath(chatResponse);
         softwareEngineerRepository.save(softwareEngineer);
     }
 
